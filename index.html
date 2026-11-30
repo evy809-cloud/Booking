@@ -416,21 +416,6 @@
     <div class="menu-grid" id="menuTop"></div>
   </section>
 
-  <!-- SPECIALS (November special hides itself after Nov 30) -->
-  <section id="specials" data-ends="2026-12-01">
-    <h2>✦ November Special ✦</h2>
-    <div class="special-card">
-      <span class="corner l" aria-hidden="true">🎄</span><span class="corner r" aria-hidden="true">❄️</span>
-      <span class="special-tag">HOLIDAY GLOW DEAL</span>
-      <div class="special-name">Facial + Nails<br>for ONLY $65!</div>
-      <p class="special-detail">Glow from your face to your fingertips ✨<br>Book a <b>Glow Up Basic Facial</b> and get a short <b>polygel or acrylic</b> set <b>HALF OFF</b>.</p>
-      <div class="special-price"><span class="was">$85</span><span class="now">$65</span></div>
-      <div class="special-save">You save $20</div>
-      <p class="special-dates">Limited time · ends November 30th<br><small>Facial $45 + Short Set $20 (reg. $40)</small></p>
-      <a href="#book" class="btn" id="bookSpecial">✦ CLAIM MY $65 GLOW ✦</a>
-    </div>
-  </section>
-
   <!-- HOUSE CALLS -->
   <section id="house-calls">
     <h2>✦ Mobile Appointments ✦</h2>
@@ -785,18 +770,6 @@
     if (b) select.value = b.dataset.service;
   }));
 
-  // Specials: add to booking dropdown, preselect on tap, hide after end date
-  (function () {
-    const sec = document.getElementById("specials");
-    if (!sec) return;
-    if (new Date() >= new Date(sec.dataset.ends + "T00:00:00")) { sec.remove(); return; }
-    const label = "November Special - Basic Facial + Short Polygel or Acrylic Set";
-    const og = document.createElement("optgroup");
-    og.label = "SPECIALS";
-    og.appendChild(new Option(`${label} ($65)`, label));
-    select.insertBefore(og, select.children[1]);
-    document.getElementById("bookSpecial").addEventListener("click", () => { select.value = label; });
-  })();
 
   // Don't allow booking dates in the past
   document.querySelector('input[name="date"]').min = new Date().toISOString().split("T")[0];
