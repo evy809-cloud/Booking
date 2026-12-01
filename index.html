@@ -453,7 +453,7 @@
     <a href="#svc-brows">Brows</a><a href="#svc-lashes">Lashes</a><a href="#svc-facials">Facials</a><a href="#svc-steam-sauna">Sauna</a><a href="#svc-waxing">Waxing</a><a href="#svc-nails">Nails</a><a href="#svc-lips">Lips</a>
   </div>
 </nav>
-<a href="#services" class="back-menu" aria-label="Back to the service menu">↑ Back to Menu</a>
+<a href="#top" class="back-menu" aria-label="Back to the top of the page">↑ Back to Top</a>
 
 <div class="wrap">
 
@@ -937,7 +937,7 @@
 
   // Quick-nav: jump to section, then correct if the page shifted while scrolling
   const qnav = document.querySelector('.quick-nav');
-  document.querySelectorAll('.quick-nav a, .top-notice, .back-menu').forEach(a => a.addEventListener('click', e => {
+  document.querySelectorAll('.quick-nav a, .top-notice').forEach(a => a.addEventListener('click', e => {
     const el = document.querySelector(a.getAttribute('href')); if (!el) return;
     e.preventDefault();
     const off = () => qnav.offsetHeight + 12;
@@ -954,7 +954,12 @@
     chips.forEach(c => c.classList.toggle('active', c === cur));
   };
   const backBtn = document.querySelector('.back-menu'), svcTop = document.getElementById('services');
-  const toggleBack = () => backBtn.classList.toggle('show', svcTop.getBoundingClientRect().top < -500);
+  const toggleBack = () => backBtn.classList.toggle('show', scrollY > 700);
+  backBtn.addEventListener('click', e => {
+    e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    let n = 0; const fix = setInterval(() => { if (scrollY > 2) window.scrollTo(0, 0); if (++n > 6) clearInterval(fix); }, 400);
+    history.replaceState(null, '', location.pathname + location.search);
+  });
   window.addEventListener('scroll', () => requestAnimationFrame(() => { markActive(); toggleBack(); }), { passive: true });
 </script>
 
