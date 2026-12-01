@@ -309,6 +309,7 @@
   .hs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
   .hs-grid > div { background: rgba(162,108,86,.07); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
   .hs-grid p { margin-bottom: 4px; }
+  .hs-grid ul { margin-bottom: 0; }
   .ok { color: var(--green); font-weight: 700; }
   .no { color: var(--red); font-weight: 700; }
   .note { color: var(--muted); font-size: 0.85rem; font-style: italic; }
@@ -574,22 +575,52 @@
 
       <div class="policy policy-wide">
         <h3>💚 Health &amp; Safety: Before You Book</h3>
-        <p><b>Please tell me before your appointment if you:</b></p>
-        <ul class="hs-list">
-          <li>• Have a <b>pacemaker, loop recorder</b> or any heart device</li>
-          <li>• Are <b>pregnant or nursing</b></li>
-          <li>• Take <b>Accutane</b> (now or in the last 6 months), <b>retinol</b> or <b>blood thinners</b></li>
-          <li>• Have <b>diabetes, epilepsy</b>, a heart condition or high blood pressure</li>
-          <li>• Have <b>allergies</b> to tint, adhesive, acrylic or skincare products</li>
-          <li>• Have a <b>sunburn, cold sore, rash</b> or open skin on the area</li>
-        </ul>
+        <p><b>Please tell me about any medical conditions, medications or allergies before your appointment.</b> Here's what matters for each service:</p>
         <div class="hs-grid">
-          <div><p><b>✦ Facials &amp; Head Spa</b></p><p>Stop retinol &amp; exfoliating acids 3–5 days before. Wait 2 weeks after Botox or fillers. No head spa with scalp wounds, lice or a fresh chemical hair service.</p></div>
-          <div><p><b>✦ High Frequency</b></p><p>Not for clients with a pacemaker, loop recorder or other heart device, metal implants in the face, epilepsy, or pregnancy.</p></div>
-          <div><p><b>✦ Waxing</b></p><p>No Accutane in the last 6 months. Stop retinol 5–7 days before. Hair should be about ¼ inch long. No waxing on sunburned or tanned skin.</p></div>
-          <div><p><b>✦ Brows &amp; Lashes</b></p><p>First tint, lift or lamination? Patch test 24–48 hours before. Tell me about eye infections, recent eye surgery or tint allergies. Pregnant? Get your doctor's OK first.</p></div>
-          <div><p><b>✦ Steam Sauna</b></p><p>Not for clients who are pregnant or have a heart condition, heart device, high blood pressure or epilepsy.</p></div>
-          <div><p><b>✦ Nails</b></p><p>No service on infected or fungal nails or open cuts. Tell me about any acrylic or gel allergies.</p></div>
+          <div><p><b>✦ Facials</b></p><ul>
+            <li>• Accutane now or in the last 6 months</li>
+            <li>• Retinol or exfoliating acids (stop 3–5 days before)</li>
+            <li>• Botox or fillers in the last 2 weeks</li>
+            <li>• Pregnant or nursing</li>
+            <li>• Sunburn, cold sores, rash or open skin on the face</li>
+            <li>• Allergies to skincare products</li></ul></div>
+          <div><p><b>✦ Head Spa</b></p><ul>
+            <li>• Scalp wounds, sores or irritation</li>
+            <li>• Lice or a scalp infection</li>
+            <li>• A fresh chemical hair service (relaxer, color, perm)</li>
+            <li>• Allergies to oils or hair products</li></ul></div>
+          <div><p><b>✦ High Frequency</b></p><ul>
+            <li>• Pacemaker, loop recorder or other heart device</li>
+            <li>• Metal implants in the face</li>
+            <li>• Epilepsy</li>
+            <li>• Pregnant</li></ul></div>
+          <div><p><b>✦ Waxing</b></p><ul>
+            <li>• Accutane now or in the last 6 months</li>
+            <li>• Retinol (stop 5–7 days before)</li>
+            <li>• Blood thinners</li>
+            <li>• Diabetes</li>
+            <li>• Sunburn, tanning, rash or open skin on the area</li>
+            <li>• Hair should be about ¼ inch long</li></ul></div>
+          <div><p><b>✦ Brows &amp; Lashes</b></p><ul>
+            <li>• First tint, lift or lamination? Patch test 24–48 hours before</li>
+            <li>• Allergies to tint or adhesive</li>
+            <li>• Eye infection or recent eye surgery</li>
+            <li>• Pregnant or nursing (get your doctor's OK first)</li></ul></div>
+          <div><p><b>✦ Lip Tint</b></p><ul>
+            <li>• Cold sores or a history of cold sores</li>
+            <li>• Lip filler in the last 2 weeks</li>
+            <li>• Allergies to tint or pigment</li>
+            <li>• Pregnant or nursing</li></ul></div>
+          <div><p><b>✦ Steam Sauna</b></p><ul>
+            <li>• Pregnant</li>
+            <li>• Heart condition or heart device (pacemaker, loop recorder)</li>
+            <li>• High blood pressure</li>
+            <li>• Epilepsy</li></ul></div>
+          <div><p><b>✦ Nails</b></p><ul>
+            <li>• Infected or fungal nails</li>
+            <li>• Open cuts on the hands or feet</li>
+            <li>• Diabetes (for pedicures)</li>
+            <li>• Allergies to acrylic, polygel or gel</li></ul></div>
         </div>
         <p class="no">✗ I can't treat active infections, contagious conditions or open wounds.</p>
         <p class="note">Have a heart device or medical condition? Check with your doctor first. Feeling sick? Please reschedule ✦</p>
