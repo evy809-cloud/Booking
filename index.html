@@ -56,6 +56,8 @@
   .qn-svc::-webkit-scrollbar { display: none; }
   .qn-svc a { flex: none; font-family: 'Lora', serif; font-style: italic; font-size: .86rem; text-decoration: none; color: #8e5a46;
     padding: 3px 10px; background: rgba(255,250,246,.7); border: 1px solid #ead3c6 !important; border-radius: 999px; border: 1px solid transparent; transition: all .2s; }
+  .qn-hint { text-align: center; font-family: 'Lora', serif; font-style: italic; font-size: .74rem; color: #a26c56; margin: 0 0 6px; letter-spacing: .02em; }
+  .qn-label { align-self: center; font-family: 'Poppins', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #7d4a39; margin-right: 2px; }
   .qn-svc a::before { content: "✦ "; font-style: normal; font-size: .6rem; color: #c99682; vertical-align: 2px; }
   .qn-svc a.active, .qn-svc a:hover { background: #f3d9c4; color: #7d4a39; }
   .menu-card[id] { scroll-margin-top: 120px; }
@@ -446,11 +448,12 @@
 </header>
 
 <nav class="quick-nav" aria-label="Jump to">
+  <p class="qn-hint">✦ Tap any button to jump straight to that section ✦</p>
   <div class="qn-main">
     <a href="#services">✦ Services</a><a href="#policies">Policies</a><a href="#safety">Safety</a><a href="#book" class="qn-book">Book Now</a>
   </div>
   <div class="qn-svc">
-    <a href="#svc-brows">Brows</a><a href="#svc-lashes">Lashes</a><a href="#svc-facials">Facials</a><a href="#svc-steam-sauna">Sauna</a><a href="#svc-waxing">Waxing</a><a href="#svc-nails">Nails</a><a href="#svc-lips">Lips</a>
+    <span class="qn-label">Services:</span><a href="#svc-brows">Brows</a><a href="#svc-lashes">Lashes</a><a href="#svc-facials">Facials</a><a href="#svc-steam-sauna">Sauna</a><a href="#svc-waxing">Waxing</a><a href="#svc-nails">Nails</a><a href="#svc-lips">Lips</a>
   </div>
 </nav>
 <a href="#top" class="back-menu" aria-label="Back to the top of the page">↑ Back to Top</a>
