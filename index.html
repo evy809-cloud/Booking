@@ -188,6 +188,11 @@
   .fcard-desc { color: var(--muted); font-size: .85rem; line-height: 1.55; margin: 6px 0 8px; }
   .fcard-book { color: var(--gold); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
   .fcard-book:hover { text-decoration: underline; }
+  .read-more { margin: 0 0 10px; }
+  .read-more summary { list-style: none; cursor: pointer; display: inline-block; color: var(--gold); font-weight: 700; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: 6px 14px; border: 1px solid #e3c7b8; border-radius: 999px; background: #fffaf6; margin-bottom: 8px; }
+  .read-more summary::-webkit-details-marker { display: none; }
+  .read-more .rm-close, .read-more[open] .rm-open { display: none; }
+  .read-more[open] .rm-close { display: inline; }
   .scalp-about { margin: 4px 0 10px; padding: 12px 14px; border-radius: 12px; background: rgba(162,108,86,.07); border: 1px solid var(--line); }
   .scalp-about h6 { margin: 0 0 6px; font-family: 'Playfair Display', serif; color: var(--gold); font-size: .95rem; text-align: center; letter-spacing: .04em; }
   .scalp-about p, .scalp-about li { color: var(--muted); font-size: .82rem; line-height: 1.5; }
@@ -751,10 +756,11 @@
       ["Korean Lash Lift", 50, "A gentle Korean-style lift that curls your natural lashes from the root for a lifted, wide-eyed look that lasts 6–8 weeks. No glue, no extensions."],
       ["Lash Lift + Tint", 55, "Lift and tint together for curled, dark, fuller-looking lashes."], ["Korean Lash Lift + Tint", 60, "Korean lash lift plus tint for lifted, curled, darker lashes that look like you're wearing mascara, for 6–8 weeks."]
     ]},
-    { cat: "✦ GLOW UP FACIALS", group: "FACIALS", video: "facial.mp4", cards: true, items: [
-      ["Glow Up Head Spa (Scalp Facial)", [80, 120], "", "Relaxing", `<div class="scalp-about"><h6>✦ About My Scalp Facials ✦</h6><p><b>What is a head spa?</b> It's a facial for your scalp. I deep cleanse and gently exfoliate to lift away buildup, then use oils, creams and a mask made for your scalp, including botanical blends that support hair growth, then separate products made just for your face. Everything is tailored to your skin and scalp concerns. I finish with relaxing face and scalp therapy and a warm rinse. Your scalp is skin, so caring for it is part of esthetics.</p><p class="scalp-law">Under Florida law (F.S. 477.013), facials are defined as <i>"the massaging or treating of the face or scalp with oils, creams, lotions, or other preparations."</i> That means a head spa is part of my esthetics license.</p><p>I'm an esthetician, not a cosmetologist. My head spa is skin care only, for your face and scalp, so no cutting, coloring, bleaching or styling. Every scalp is welcome, whether it's dry, oily, flaky, sensitive or thinning.</p><p class="scalp-two"><b>✦ Two treatments in one ✦</b><br>Every head spa also includes a facial, so your face and scalp are both pampered, with relaxing therapy from the shoulders up.</p><div class="scalp-care"><h6>✦ Before &amp; After Care ✦</h6><p><b>Before:</b> Please arrive with clean, dry, brushed and detangled hair, free of heavy product, and skip heavy makeup since your facial is included. If your scalp or skin has cuts, irritation or an infection, please reschedule.</p><p><b>After:</b> Wait 24 hours before washing your hair, then use gentle, sulfate-free products. Avoid sun, pools and heat styling for a day or two, and stay hydrated to keep your skin and scalp glowing.</p></div></div>`],
+    { cat: "✦ GLOW UP FACIALS", group: "FACIALS", keepOrder: true, video: "facial.mp4", cards: true, items: [
+      ["Glow Up Head Spa (Scalp Facial)", [80, 120], "A facial for your scalp. I deep cleanse and exfoliate to lift away buildup, then treat your scalp with oils and a mask for healthier hair and total relaxation.", "Relaxing", `<div class="scalp-about"><h6>✦ About My Scalp Facials ✦</h6><p><b>What is a head spa?</b> It's a facial for your scalp. I deep cleanse and gently exfoliate to lift away buildup, then use oils, creams and a mask made for your scalp, including botanical blends that support hair growth, then separate products made just for your face. Everything is tailored to your skin and scalp concerns. I finish with relaxing face and scalp therapy and a warm rinse. Your scalp is skin, so caring for it is part of esthetics.</p><p class="scalp-law">Under Florida law (F.S. 477.013), facials are defined as <i>"the massaging or treating of the face or scalp with oils, creams, lotions, or other preparations."</i> That means a head spa is part of my esthetics license.</p><p>I'm an esthetician, not a cosmetologist. My head spa is skin care only, for your face and scalp, so no cutting, coloring, bleaching or styling. Every scalp is welcome, whether it's dry, oily, flaky, sensitive or thinning.</p><p class="scalp-two"><b>✦ Two treatments in one ✦</b><br>Every head spa also includes a facial, so your face and scalp are both pampered, with relaxing therapy from the shoulders up.</p><div class="scalp-care"><h6>✦ Before &amp; After Care ✦</h6><p><b>Before:</b> Please arrive with clean, dry, brushed and detangled hair, free of heavy product, and skip heavy makeup since your facial is included. If your scalp or skin has cuts, irritation or an infection, please reschedule.</p><p><b>After:</b> Wait 24 hours before washing your hair, then use gentle, sulfate-free products. Avoid sun, pools and heat styling for a day or two, and stay hydrated to keep your skin and scalp glowing.</p></div></div>`],
       ["Glow Up Basic Facial", [45, 65], "A facial for your face. Your go-to refresh: I cleanse, exfoliate and treat your skin with a mask and hydration picked for your skin type, so you leave fresh, soft and glowing. Perfect for first-timers and monthly upkeep.", "Essential"],
       ["Glow Up Deep Cleanse Facial", [60, 80], "A deep-cleansing facial for your face, made for skin that feels clogged, oily or dull. Steam opens up the pores, then a deep cleanse and exfoliation clear out buildup and congestion, leaving your skin clearer, smoother and refined.", "Clarifying"],
+      ["Korean Glass Skin Facial", [70, 90], "A K-beauty facial for that dewy, glass-skin glow. Double cleanse, gentle exfoliation, layers of hydrating serums, then a cooling jelly mask to lock it all in. No downtime.", "Trending"],
       ["Glow Up Back Facial", [65, 85], "A facial for your back. Deep cleanse, exfoliation and a mask to clear breakouts, smooth rough patches and leave your back soft and glowing.", "Body"],
       ["Glow Up Vajacial", [75, 95], "A facial for the bikini area. Cleanses, exfoliates and soothes to help with ingrown hairs, razor bumps and dark spots. Great on its own or after waxing.", "Body"],
       ["Glow Up Foot Facial", [35, 50], "Pamper your feet. Exfoliation, a nourishing mask and deep moisture soften rough, dry skin and leave tired feet feeling brand new.", "Body"],
@@ -802,7 +808,7 @@
   // Show every section cheapest first
   const lowPrice = it => Array.isArray(it[1]) ? it[1][0] : it[1];
   services.forEach(s => {
-    [s.items, s.addons, ...(s.subs || []).map(x => x.items)].forEach(list => list && list.sort((a, b) => lowPrice(a) - lowPrice(b)));
+    [s.keepOrder ? null : s.items, s.addons, ...(s.subs || []).map(x => x.items)].forEach(list => list && list.sort((a, b) => lowPrice(a) - lowPrice(b)));
   });
 
   const menu = document.getElementById("menu");
@@ -830,7 +836,7 @@
         const opts = Array.isArray(p) ? [["30 min", p[0]], ["1 hour", p[1]]] : [[null, p]];
         html += `<div class="fcard">
           <h5 class="fcard-name">${n}</h5>
-          ${desc ? `<p class="fcard-desc">${desc}</p>` : ""}${more || ""}
+          ${desc ? `<p class="fcard-desc">${desc}</p>` : ""}${more ? `<details class="read-more"><summary><span class="rm-open">Read more ›</span><span class="rm-close">Show less ‹</span></summary>${more}</details>` : ""}
           <div class="fsessions">${opts.map(([len, pr]) => {
             const label = len ? `${n} - ${len}` : n;
             og.appendChild(new Option(`${label} ($${pr})`, label));
