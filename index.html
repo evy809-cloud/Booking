@@ -30,16 +30,30 @@
   /* Header */
   header { text-align: center; padding: 60px 16px 30px; }
   html { scroll-behavior: smooth; }
-  #services, #policies, #safety, #book, #house-calls { scroll-margin-top: 70px; }
+  #services, #policies, #safety, #book, #house-calls { scroll-margin-top: 120px; }
   .top-notice { display: inline-block; margin: 0 auto 18px; padding: 8px 16px; border-radius: 999px; font-size: .8rem; line-height: 1.4;
     color: #7d4a39; background: rgba(255,251,247,.92); border: 1px solid #c99682; text-decoration: none; box-shadow: 0 2px 8px rgba(125,74,57,.12); position: relative; z-index: 7; }
   .top-notice b { color: #9e2b2b; }
-  .quick-nav { position: sticky; top: 0; z-index: 30; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 10px 10px;
-    background: rgba(253,248,244,.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(201,150,130,.5);
-    box-shadow: 0 2px 10px rgba(125,74,57,.08); margin-bottom: 30px; }
-  .quick-nav a { font-family: 'Poppins', sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
-    color: #7d4a39; padding: 8px 14px; border-radius: 999px; border: 1px solid #e6cdbf; background: #fffaf6; }
-  .quick-nav a.qn-book { background: linear-gradient(135deg, #a26c56, #7d4a39); color: #fff; border-color: transparent; }
+  .quick-nav { position: sticky; top: 0; z-index: 30; margin-bottom: 30px; padding: 10px 10px 8px;
+    background: linear-gradient(180deg, rgba(255,251,247,.96), rgba(250,240,233,.93)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,150,130,.55); box-shadow: 0 4px 16px rgba(125,74,57,.10); }
+  .quick-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: linear-gradient(90deg, transparent, #c99682 20%, #f3d9c4 50%, #c99682 80%, transparent); }
+  .qn-main { display: flex; justify-content: center; max-width: 560px; margin: 0 auto; padding: 4px; gap: 4px;
+    background: #fffaf6; border: 1px solid #ead3c6; border-radius: 999px; box-shadow: inset 0 1px 3px rgba(125,74,57,.08); }
+  .qn-main a { flex: 1; text-align: center; font-family: 'Poppins', sans-serif; font-size: .74rem; font-weight: 600; letter-spacing: .07em;
+    text-transform: uppercase; text-decoration: none; color: #7d4a39; padding: 8px 6px; border-radius: 999px; white-space: nowrap; transition: background .2s; }
+  .qn-main a:hover { background: rgba(201,150,130,.15); }
+  .qn-main a.qn-book { background: linear-gradient(135deg, #c99682, #a26c56 45%, #7d4a39); color: #fff; box-shadow: 0 2px 8px rgba(125,74,57,.3); }
+  .qn-svc { display: flex; gap: 6px; margin: 8px auto 0; max-width: 760px; overflow-x: auto; scrollbar-width: none; padding: 2px 4px;
+    justify-content: safe center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+  .qn-svc::-webkit-scrollbar { display: none; }
+  .qn-svc a { flex: none; font-family: 'Lora', serif; font-style: italic; font-size: .86rem; text-decoration: none; color: #8e5a46;
+    padding: 4px 12px; border-radius: 999px; border: 1px solid transparent; transition: all .2s; }
+  .qn-svc a::before { content: "✦ "; font-style: normal; font-size: .6rem; color: #c99682; vertical-align: 2px; }
+  .qn-svc a.active, .qn-svc a:hover { background: #fffaf6; border-color: #d9b4a2; color: #7d4a39; }
+  .menu-card[id] { scroll-margin-top: 120px; }
   header h1 {
     font-family: 'Playfair Display', serif;
     font-weight: 900;
@@ -428,7 +442,12 @@
 </header>
 
 <nav class="quick-nav" aria-label="Jump to">
-  <a href="#services">Services</a><a href="#policies">Policies</a><a href="#safety">Safety</a><a href="#book" class="qn-book">Book</a>
+  <div class="qn-main">
+    <a href="#services">✦ Services</a><a href="#policies">Policies</a><a href="#safety">Safety</a><a href="#book" class="qn-book">Book Now</a>
+  </div>
+  <div class="qn-svc">
+    <a href="#svc-brows">Brows</a><a href="#svc-lashes">Lashes</a><a href="#svc-facials">Facials</a><a href="#svc-steam-sauna">Sauna</a><a href="#svc-waxing">Waxing</a><a href="#svc-nails">Nails</a><a href="#svc-lips">Lips</a>
+  </div>
 </nav>
 
 <div class="wrap">
@@ -784,7 +803,7 @@
     `<div class="item"><span>${name}${tip ? `<small class="item-tip">${tip}</small>` : ""}${book ? `<a href="#book" class="fcard-book item-book" data-service="${book}">Book ›</a>` : ""}</span><span class="price">$${price}</span></div>`;
 
   services.forEach(s => {
-    let html = `<div class="menu-card${s.cards ? " wide" : ""}"><h3>${s.cat}</h3>`;
+    let html = `<div class="menu-card${s.cards ? " wide" : ""}" id="svc-${s.group.toLowerCase().replace(/\s+/g, "-")}"><h3>${s.cat}</h3>`;
     if (s.note) html += `<p class="menu-note">${s.note}</p>`;
     const og = document.createElement("optgroup");
     og.label = s.group;
@@ -912,14 +931,25 @@
   });
 
   // Quick-nav: jump to section, then correct if the page shifted while scrolling
+  const qnav = document.querySelector('.quick-nav');
   document.querySelectorAll('.quick-nav a, .top-notice').forEach(a => a.addEventListener('click', e => {
     const el = document.querySelector(a.getAttribute('href')); if (!el) return;
     e.preventDefault();
-    const go = smooth => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: smooth ? 'smooth' : 'auto' });
+    const off = () => qnav.offsetHeight + 12;
+    const go = smooth => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - off(), behavior: smooth ? 'smooth' : 'auto' });
     go(true);
-    let n = 0; const fix = setInterval(() => { if (Math.abs(el.getBoundingClientRect().top - 70) > 4) go(false); if (++n > 6) clearInterval(fix); }, 350);
+    let n = 0; const fix = setInterval(() => { if (Math.abs(el.getBoundingClientRect().top - off()) > 4) go(false); if (++n > 6) clearInterval(fix); }, 350);
     history.replaceState(null, '', a.getAttribute('href'));
   }));
+  // Highlight the service you're looking at
+  const chips = [...document.querySelectorAll('.qn-svc a')];
+  const markActive = () => {
+    const line = qnav.offsetHeight + 40; let cur = null;
+    chips.forEach(c => { const el = document.querySelector(c.getAttribute('href')); if (el && el.getBoundingClientRect().top <= line && el.getBoundingClientRect().bottom > line) cur = c; });
+    chips.forEach(c => c.classList.toggle('active', c === cur));
+    if (cur) { const box = cur.parentElement; const l = cur.offsetLeft - box.clientWidth / 2 + cur.clientWidth / 2; if (Math.abs(box.scrollLeft - l) > 30) box.scrollTo({ left: l, behavior: 'smooth' }); }
+  };
+  window.addEventListener('scroll', () => requestAnimationFrame(markActive), { passive: true });
 </script>
 
 <!-- CHRISTMAS TOUCHES (delete this block to remove) -->
