@@ -654,7 +654,9 @@
       ["Brow Lamination + Wax & Tint", 65, "Lamination, wax and shape, and tint for fluffy, clean, defined brows."], ["Brow Mapping, Lamination & Tint", 80, "The full brow glow-up: I map the shape that best fits your face, then laminate, shape and tint for perfect brows."]
     ]},
     { cat: "✦ LASHES", group: "LASHES", top: true, items: [
-      ["Lash Tint", 20, "Darkens your natural lashes for a mascara look that lasts 4–6 weeks."], ["Lash Lift", 50, "Lifts and curls your natural lashes for 6–8 weeks, with no curler needed."], ["Lash Lift + Tint", 60, "Lift and tint together for curled, dark, fuller-looking lashes."]
+      ["Lash Tint", 20, "Darkens your natural lashes for a mascara look that lasts 4–6 weeks."], ["Lash Lift", 45, "Lifts and curls your natural lashes for 6–8 weeks, with no curler needed."],
+      ["Korean Lash Lift", 50, "A gentle Korean-style lift that curls your natural lashes from the root for a lifted, wide-eyed look that lasts 6–8 weeks. No glue, no extensions."],
+      ["Lash Lift + Tint", 55, "Lift and tint together for curled, dark, fuller-looking lashes."], ["Korean Lash Lift + Tint", 60, "Korean lash lift plus tint for lifted, curled, darker lashes that look like you're wearing mascara, for 6–8 weeks."]
     ]},
     { cat: "✦ GLOW UP FACIALS", group: "FACIALS", video: "facial.mp4", cards: true, items: [
       ["Glow Up Head Spa (Scalp Facial)", [80, 120], "", "Relaxing", `<div class="scalp-about"><h6>✦ About My Scalp Facials ✦</h6><p><b>What is a head spa?</b> It's a facial for your scalp. I deep cleanse and gently exfoliate to lift away buildup, then use oils, creams and a mask made for your scalp, including botanical blends that support hair growth, then separate products made just for your face. Everything is tailored to your skin and scalp concerns. I finish with relaxing face and scalp therapy and a warm rinse. Your scalp is skin, so caring for it is part of esthetics.</p><p class="scalp-law">Under Florida law (F.S. 477.013), facials are defined as <i>"the massaging or treating of the face or scalp with oils, creams, lotions, or other preparations."</i> That means a head spa is part of my esthetics license.</p><p>I'm an esthetician, not a cosmetologist. My head spa is skin care only, for your face and scalp, so no cutting, coloring, bleaching or styling. Every scalp is welcome, whether it's dry, oily, flaky, sensitive or thinning.</p><p class="scalp-two"><b>✦ Two treatments in one ✦</b><br>Every head spa also includes a facial, so your face and scalp are both pampered, with relaxing therapy from the shoulders up.</p><div class="scalp-care"><h6>✦ Before &amp; After Care ✦</h6><p><b>Before:</b> Please arrive with clean, dry, brushed and detangled hair, free of heavy product, and skip heavy makeup since your facial is included. If your scalp or skin has cuts, irritation or an infection, please reschedule.</p><p><b>After:</b> Wait 24 hours before washing your hair, then use gentle, sulfate-free products. Avoid sun, pools and heat styling for a day or two, and stay hydrated to keep your skin and scalp glowing.</p></div></div>`],
@@ -702,6 +704,12 @@
       ["Semi-Permanent Lip Liner Tint", 25, "A soft tint traced around your lips for a defined, natural-looking liner that lasts up to 2 weeks. No more drawing on lip liner every day."]
     ]}
   ];
+
+  // Show every section cheapest first
+  const lowPrice = it => Array.isArray(it[1]) ? it[1][0] : it[1];
+  services.forEach(s => {
+    [s.items, s.addons, ...(s.subs || []).map(x => x.items)].forEach(list => list && list.sort((a, b) => lowPrice(a) - lowPrice(b)));
+  });
 
   const menu = document.getElementById("menu");
   const select = document.getElementById("serviceSelect");
