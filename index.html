@@ -303,6 +303,12 @@
   .policy ul { list-style: none; margin-bottom: 10px; }
   .policy li { padding: 3px 0; }
   .policy b { color: var(--gold-soft); }
+  .policy-wide { grid-column: 1 / -1; }
+  .hs-list { columns: 2 280px; column-gap: 24px; }
+  .hs-list li { break-inside: avoid; }
+  .hs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+  .hs-grid > div { background: rgba(162,108,86,.07); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .hs-grid p { margin-bottom: 4px; }
   .ok { color: var(--green); font-weight: 700; }
   .no { color: var(--red); font-weight: 700; }
   .note { color: var(--muted); font-size: 0.85rem; font-style: italic; }
@@ -457,6 +463,7 @@
       <div class="addon-picks">
         <label>Facial Add-Ons (optional)</label>
         <label class="check"><input type="checkbox" class="addonBox" value="Extractions ($15)"><span><strong>Extractions</strong>+$15</span></label>
+        <label class="check"><input type="checkbox" class="addonBox" value="High Frequency ($15)"><span><strong>High Frequency</strong>+$15</span></label>
         <label class="check"><input type="checkbox" class="addonBox" value="Dermaplaning ($30)"><span><strong>Dermaplaning</strong>+$30</span></label>
         <label class="check"><input type="checkbox" class="addonBox" value="Chemical Peel ($35)"><span><strong>Chemical Peel (Light/Med)</strong>+$35</span></label>
         <label class="check"><input type="checkbox" class="addonBox" value="LED Light Therapy ($20)"><span><strong>LED Light Therapy</strong>+$20</span></label>
@@ -522,21 +529,27 @@
         <p>Running late? DM @glowupbyevy right away!</p>
       </div>
 
-      <div class="policy">
-        <h3>💚 Health &amp; Safety</h3>
-        <p><b>Your Safety is Our Priority</b></p>
-        <ul>
-          <li class="ok">✓ <span style="color:var(--text);font-weight:400">Strict hygiene protocols</span></li>
-          <li class="ok">✓ <span style="color:var(--text);font-weight:400">Tools sanitized/sterilized</span></li>
-          <li class="ok">✓ <span style="color:var(--text);font-weight:400">Single-use items for every client</span></li>
-          <li class="ok">✓ <span style="color:var(--text);font-weight:400">Clean, organized private suite</span></li>
+      <div class="policy policy-wide">
+        <h3>💚 Health &amp; Safety: Before You Book</h3>
+        <p><b>Please tell me before your appointment if you:</b></p>
+        <ul class="hs-list">
+          <li>• Have a <b>pacemaker, loop recorder</b> or any heart device</li>
+          <li>• Are <b>pregnant or nursing</b></li>
+          <li>• Take <b>Accutane</b> (now or in the last 6 months), <b>retinol</b> or <b>blood thinners</b></li>
+          <li>• Have <b>diabetes, epilepsy</b>, a heart condition or high blood pressure</li>
+          <li>• Have <b>allergies</b> to tint, adhesive, acrylic or skincare products</li>
+          <li>• Have a <b>sunburn, cold sore, rash</b> or open skin on the area</li>
         </ul>
-        <p><b>We cannot treat:</b></p>
-        <ul>
-          <li>• Active infections/wounds</li>
-          <li>• Contagious conditions</li>
-          <li>• Health/safety concerns</li>
-        </ul>
+        <div class="hs-grid">
+          <div><p><b>✦ Facials &amp; Head Spa</b></p><p>Stop retinol &amp; exfoliating acids 3–5 days before. Wait 2 weeks after Botox or fillers. No head spa with scalp wounds, lice or a fresh chemical hair service.</p></div>
+          <div><p><b>✦ High Frequency</b></p><p>Not for clients with a pacemaker, loop recorder or other heart device, metal implants in the face, epilepsy, or pregnancy.</p></div>
+          <div><p><b>✦ Waxing</b></p><p>No Accutane in the last 6 months. Stop retinol 5–7 days before. Hair should be about ¼ inch long. No waxing on sunburned or tanned skin.</p></div>
+          <div><p><b>✦ Brows &amp; Lashes</b></p><p>First tint, lift or lamination? Patch test 24–48 hours before. Tell me about eye infections, recent eye surgery or tint allergies. Pregnant? Get your doctor's OK first.</p></div>
+          <div><p><b>✦ Steam Sauna</b></p><p>Not for clients who are pregnant or have a heart condition, heart device, high blood pressure or epilepsy.</p></div>
+          <div><p><b>✦ Nails</b></p><p>No service on infected or fungal nails or open cuts. Tell me about any acrylic or gel allergies.</p></div>
+        </div>
+        <p class="no">✗ I can't treat active infections, contagious conditions or open wounds.</p>
+        <p class="note">Have a heart device or medical condition? Check with your doctor first. Feeling sick? Please reschedule ✦</p>
       </div>
 
       <div class="policy">
@@ -675,7 +688,8 @@
       ["Extractions", 15, "Gentle removal of blackheads &amp; whiteheads to unclog pores."],
       ["Dermaplaning", 30, "Removes dead skin &amp; peach fuzz for super smooth, bright skin."],
       ["Chemical Peel (Light/Med)", 35, "Resurfaces skin to fade dark spots and smooth texture."],
-      ["LED Light Therapy", 20, "Red &amp; blue light to calm redness, target acne and boost your glow."]
+      ["LED Light Therapy", 20, "Red &amp; blue light to calm redness, target acne and boost your glow."],
+      ["High Frequency", 15, "A gentle electric current through a glass wand that helps kill acne bacteria, calm breakouts and tighten pores for a fresh glow. Not for clients with a pacemaker, loop recorder or other heart device, metal implants in the face, epilepsy, or pregnancy."]
     ]},
     { cat: "✦ STEAM SAUNA", group: "STEAM SAUNA", items: [
       ["Steam Sauna - 15 min", 20, "15 minutes of warm steam to relax your body and open up your pores."]
