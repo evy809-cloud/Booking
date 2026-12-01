@@ -30,6 +30,11 @@
   /* Header */
   header { text-align: center; padding: 60px 16px 30px; }
   html { scroll-behavior: smooth; }
+  .back-menu { position: fixed; right: 14px; bottom: 18px; z-index: 40; padding: 11px 18px; border-radius: 999px; text-decoration: none;
+    font-family: 'Poppins', sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff;
+    background: linear-gradient(135deg, #c99682, #a26c56 45%, #7d4a39); box-shadow: 0 6px 18px rgba(125,74,57,.35); border: 1px solid rgba(255,255,255,.5);
+    opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .25s, transform .25s; }
+  .back-menu.show { opacity: 1; transform: none; pointer-events: auto; }
   .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   #services, #policies, #safety, #book, #house-calls { scroll-margin-top: 120px; }
   .top-notice { display: inline-block; margin: 0 auto 18px; padding: 8px 16px; border-radius: 999px; font-size: .8rem; line-height: 1.4;
@@ -448,6 +453,7 @@
     <a href="#svc-brows">Brows</a><a href="#svc-lashes">Lashes</a><a href="#svc-facials">Facials</a><a href="#svc-steam-sauna">Sauna</a><a href="#svc-waxing">Waxing</a><a href="#svc-nails">Nails</a><a href="#svc-lips">Lips</a>
   </div>
 </nav>
+<a href="#services" class="back-menu" aria-label="Back to the service menu">↑ Back to Menu</a>
 
 <div class="wrap">
 
@@ -931,7 +937,7 @@
 
   // Quick-nav: jump to section, then correct if the page shifted while scrolling
   const qnav = document.querySelector('.quick-nav');
-  document.querySelectorAll('.quick-nav a, .top-notice').forEach(a => a.addEventListener('click', e => {
+  document.querySelectorAll('.quick-nav a, .top-notice, .back-menu').forEach(a => a.addEventListener('click', e => {
     const el = document.querySelector(a.getAttribute('href')); if (!el) return;
     e.preventDefault();
     const off = () => qnav.offsetHeight + 12;
@@ -947,7 +953,9 @@
     chips.forEach(c => { const el = document.querySelector(c.getAttribute('href')); if (el && el.getBoundingClientRect().top <= line && el.getBoundingClientRect().bottom > line) cur = c; });
     chips.forEach(c => c.classList.toggle('active', c === cur));
   };
-  window.addEventListener('scroll', () => requestAnimationFrame(markActive), { passive: true });
+  const backBtn = document.querySelector('.back-menu'), svcTop = document.getElementById('services');
+  const toggleBack = () => backBtn.classList.toggle('show', svcTop.getBoundingClientRect().top < -500);
+  window.addEventListener('scroll', () => requestAnimationFrame(() => { markActive(); toggleBack(); }), { passive: true });
 </script>
 
 <!-- CHRISTMAS TOUCHES (delete this block to remove) -->
