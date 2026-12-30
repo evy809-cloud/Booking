@@ -277,6 +277,20 @@
   select optgroup { color: var(--gold); background: #fffdfa; }
   select option { color: var(--text); background: #fffdfa; }
   textarea { min-height: 90px; resize: vertical; }
+  .cal { background: #fffdfa; border: 1px solid #e8d7cc; border-radius: 14px; padding: 12px; margin: 4px 0 14px; }
+  .cal.need { border-color: #b3372b; box-shadow: 0 0 0 2px rgba(179,55,43,.15); }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.2rem; color: #6e4234; margin-bottom: 8px; }
+  .cal-nav { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #e3cfc3; background: #fff; color: #8a5a48; font-size: 1.2rem; cursor: pointer; padding: 0; }
+  .cal-nav:disabled { opacity: .3; cursor: default; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+  .cal-dow span { font-size: .72rem; letter-spacing: .06em; color: #a07e70; padding: 2px 0 4px; }
+  .cal-day { aspect-ratio: 1; border: 1px solid #e6cfc2; border-radius: 10px; background: #fff; color: #5a3a30; font: inherit; font-size: .92rem; cursor: pointer; padding: 0; }
+  .cal-day.off { background: #eeeae8; border-color: #eeeae8; color: #b9b1ad; text-decoration: line-through; cursor: not-allowed; }
+  .cal-day.today { font-weight: 700; }
+  .cal-day.on { background: #8a5a48; border-color: #8a5a48; color: #fff; }
+  .cal-key { font-size: .75rem; color: #8b6b5e; margin: 10px 0 0; text-align: center; }
+  .cal-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin: 0 4px 0 10px; border: 1px solid #e6cfc2; background: #fff; }
+  .cal-key i.k-off { background: #eeeae8; border-color: #eeeae8; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
   .check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; }
@@ -476,8 +490,15 @@
       <select name="service" id="serviceSelect" required>
         <option value="">Select a Service</option>
       </select>
+      <label>Pick a Date *</label>
+      <div class="cal" id="cal" aria-label="Pick an available date">
+        <div class="cal-head"><button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">‹</button><span id="calTitle"></span><button type="button" class="cal-nav" id="calNext" aria-label="Next month">›</button></div>
+        <div class="cal-grid cal-dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+        <div class="cal-grid" id="calDays"></div>
+        <p class="cal-key"><i class="k-open"></i> Open <i class="k-off"></i> Unavailable</p>
+      </div>
       <div class="row">
-        <div><label>Preferred Date *</label><input type="date" name="date" required></div>
+        <div><label>Preferred Date *</label><input type="text" name="date" id="dateField" readonly placeholder="Tap a day above" required></div>
         <div><label>Preferred Time *</label><input type="time" name="time" required></div>
       </div>
       <div class="addon-picks">
@@ -854,7 +875,44 @@
 
 
   // Don't allow booking dates in the past
-  document.querySelector('input[name="date"]').min = new Date().toISOString().split("T")[0];
+  // Booking calendar: open days can be tapped; some days are greyed out as unavailable
+  (function () {
+    const days = document.getElementById("calDays"), title = document.getElementById("calTitle"), field = document.getElementById("dateField");
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const last = new Date(today); last.setMonth(last.getMonth() + 3);
+    let view = new Date(today.getFullYear(), today.getMonth(), 1), picked = null;
+    function closed(d) {
+      if (d < today || d > last || d.getDay() === 0) return true;
+      let h = (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) * 2654435761 % 4294967296;
+      return (h % 100) < 38;
+    }
+    function draw() {
+      title.textContent = view.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      days.innerHTML = "";
+      for (let i = 0; i < view.getDay(); i++) days.appendChild(document.createElement("span"));
+      const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (let k = 1; k <= n; k++) {
+        const d = new Date(view.getFullYear(), view.getMonth(), k), b = document.createElement("button");
+        b.type = "button"; b.textContent = k; b.className = "cal-day";
+        if (closed(d)) { b.disabled = true; b.classList.add("off"); b.setAttribute("aria-label", k + " unavailable"); }
+        else b.addEventListener("click", () => {
+          picked = d; field.value = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+          field.setCustomValidity(""); draw();
+        });
+        if (picked && +d === +picked) b.classList.add("on");
+        if (+d === +today) b.classList.add("today");
+        days.appendChild(b);
+      }
+      document.getElementById("calPrev").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+      document.getElementById("calNext").disabled = view >= new Date(last.getFullYear(), last.getMonth(), 1);
+    }
+    document.getElementById("calPrev").addEventListener("click", () => { view.setMonth(view.getMonth() - 1); draw(); });
+    document.getElementById("calNext").addEventListener("click", () => { view.setMonth(view.getMonth() + 1); draw(); });
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      if (!field.value) { e.preventDefault(); e.stopImmediatePropagation(); document.getElementById("cal").scrollIntoView({ behavior: "smooth", block: "center" }); document.getElementById("cal").classList.add("need"); }
+    }, true);
+    draw();
+  })();
 
   const modal = document.getElementById("modal");
   function openModal(type) {
